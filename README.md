@@ -1,5 +1,7 @@
 # 🗺️ Delivery Plans
 
+<!-- Agents MUST read `./AGENTS.md`. This document is primarily for humans. -->
+
 **A template for planning the implementation of changes** across a software
 system, via version control.
 

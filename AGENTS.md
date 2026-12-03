@@ -1,85 +1,120 @@
 # [Project Name] – Delivery Plans
 
-The capitalized words REQUIRED, MUST, MUST NOT, RECOMMENDED, SHOULD,
-SHOULD NOT, OPTIONAL, and MAY are to be interpreted as described in
-[IETF RFC 2119](https://www.ietf.org/rfc/rfc2119.txt).
+> [!IMPORTANT]
+> The capitalized words REQUIRED, MUST, MUST NOT, RECOMMENDED, SHOULD,
+> SHOULD NOT, OPTIONAL, and MAY are to be interpreted as described in
+> [IETF RFC 2119](https://www.ietf.org/rfc/rfc2119.txt).
 
 ## Project overview
 
-See the [README](./README.md) for an overview of this project, and how it fits
-alongside the sibling SRS, RFC, design, audits, and risks repositories.
+A template for delivery plans — when, and in what order, work is done to
+implement new requirements and designs.
 
 This repository is documentation, not code. There is nothing to build, lint,
 or run.
 
 ## Project structure
 
-- `plans/`. The delivery plans, one directory per plan (`plans/<slug>/`),
-  each holding its `README.md` and any supporting artifacts.
+- **`plans/`** — The delivery plans, one subdirectory per plan (`plans/<slug>/`).
+  `INDEX.md` lists plans in the order they were implemented. `TEMPLATE.md` is
+  the starting point for creating a new plan.
 
-  - `plans/INDEX.md` lists plans in the order they were implemented.
-
-  - `plans/TEMPLATE.md` is the starting point for a new plan.
-
-- `roadmap/INDEX.md` is the ordered, living view of active milestones.
+- **`roadmap/INDEX.md`** is the ordered, living view of active milestones.
   Unlike everything else in this repository, it is edited in place, not
   appended to.
 
-- `milestones/` holds one file per milestone (`milestones/<slug>.md`). A
-  milestone groups one or more plans under a shared goal. It does not define
-  scope itself.
+- **`milestones/`** holds one file per milestone (`milestones/<slug>.md`).
+  A milestone groups one or more plans under a shared goal. It does not define
+  scope itself. `INDEX.md` lists settled milestones (ie. done and abandoned
+  ones). `TEMPLATE.md` is the starting point for creating a new milestone.
 
-  - `milestones/INDEX.md` lists settled milestones (done and abandoned).
-
-  - `milestones/TEMPLATE.md` is the starting point for a new milestone.
-
-- `docs/`. General guidelines for humans to get the most out of the
-  planning process.
+- **`docs/`** — General guidelines for humans and agents to get the most out
+  of the planning process.
 
 ## Lifecycle
 
-See [CONTRIBUTING.md > Lifecycle](./CONTRIBUTING.md#lifecycle) for the state
-machine diagram and the table of permitted transitions.
+Plans: `DRAFT` → `PLANNED` → `IN PROGRESS` → `DONE`. `PLANNED` and `IN PROGRESS`
+may instead become `ABANDONED`. No other transitions: never skip or reverse.
 
-Milestones follow a related but distinct state machine — see
-[CONTRIBUTING.md > Milestones and roadmap](./CONTRIBUTING.md).
+State is recorded in the document's `Status` field and as a PR label
+(`#planned`, `#in-progress`, etc.).
+
+Milestones: `DRAFT` → `ACTIVE` (a member plan is `PLANNED` or later) → `DONE`
+(all member plans `DONE`). `DRAFT` and `ACTIVE` may become `ABANDONED`.
 
 ## Workflow
 
-See [CONTRIBUTING.md > Workflow](./CONTRIBUTING.md#workflow) for the
-step-by-step process for shepherding a plan from `DRAFT` to `DONE`/`ABANDONED`.
+### Plans
 
-See [CONTRIBUTING.md > Milestones and roadmap](./CONTRIBUTING.md)
-for the step-by-step process for creating a milestone and keeping the roadmap
-current.
+1.  Branch off `latest/main` as `latest/plan/<slug>`.
+
+2.  Write `plans/<slug>/README.md` from the template: metadata, `Summary`,
+    `Scope`, `Approach`, `Task breakdown` (ID, title, repository, tracker link,
+    dependencies), and `Dependency graph`.
+
+3.  Commit and open a draft PR titled `create: <description>`, description all
+    lowercase.
+
+4.  Open a discussion in the `Plans` category, linked from the PR and the
+    `Discussion thread` field.
+
+5.  When agreed, mark the PR ready and label it `#planned`.
+
+6.  When work starts, move to `#in-progress`. Keep the breakdown current.
+
+7.  When all tasks ship (`DONE`) or the plan is dropped (`ABANDONED`), add it to
+    `plans/INDEX.md`, squash-merge as `update: <description> - DONE|ABANDONED`,
+    and close the discussion.
+
+### Milestones
+
+1.  Write `milestones/<slug>.md` from the template, with `Goal` and any `Plans`.
+
+2.  Add it to `roadmap/INDEX.md` under `Now`, `Next`, or `Later`.
+
+3.  Keep its `Plans` list and roadmap position current, via normal PRs.
+
+4.  When `DONE` or `ABANDONED`, move it from the roadmap to
+    `milestones/INDEX.md` in the same change.
 
 ## Rules
 
-Agents MUST follow the rules in [CONTRIBUTING.md > Rules](./CONTRIBUTING.md#rules).
-Re-read the rules before creating, transitioning, or merging a plan, rather
-than relying on your memory of a prior state of the rules.
+- Write in American English. `latest/main` is the default branch.
+
+- Plans MUST NOT track live task status. That lives in the linked trackers.
+
+- Each task MUST have one target repository and link to its issue or PR there.
+
+- Task IDs are stable, numbered in creation order. Re-sequencing changes only
+  `Depends on` and the dependency graph, which MUST stay in sync.
+
+- Upstream references SHOULD be loose, in `References`.
+
+- A plan MUST NOT be merged until `DONE` or `ABANDONED`.
+
+- Plan directories MUST NOT be renamed. Plans have no numeric ID.
+
+- Milestones MUST NOT define scope, and MUST link to existing `plans/<slug>/`.
+
+- The roadmap lists only `DRAFT` and `ACTIVE` milestones, with no fixed dates.
+
+- Plans and milestones MUST NOT be deleted, even if abandoned.
 
 ## Skills
 
 The `.agents/skills/` directory provides on-demand skills for managing the
-lifecycle of a plan. See the [README](./.agents/skills/README.md) for
-descriptions of the available skills and their triggers.
+lifecycle of delivery plans. See the `README` in that directory for descriptions
+of the available skills and their triggers. It is RECOMMENDED to use these
+skills to drive state transitions.
 
-It is RECOMMENDED to use these skills to drive state transitions.
+`.claude/skills` is a symlink to `.agents/skills` for auto-discovery by
+Claude Code.
 
 ## References
 
 The following technical standards (TS) govern this project. Fetch and ingest
 the relevant standards as-and-when required for the task at hand.
 
-- [**TS-9: Version Control**](https://kieranpotts.com/standards/009) \
-  Use when working with Git. Covers commits, branching, merging, integration
-  strategies, cutting releases, and configuring Git/PR/CI tooling.
-
-- [**TS-25: Technical Documentation**](https://kieranpotts.com/standards/025) \
-  Use when deciding what documentation a project needs, where it should live,
-  who it's for, or whether it's still trustworthy.
-
-- [**TS-26: Technical Writing Style Guide**](https://kieranpotts.com/standards/026) \
-  Use when writing or editing the prose of a technical document. Covers
-  tone-of-voice, headings, terminology, lists, and citations.
+- [**TS-9: Version Control**](https://kieranpotts.com/standards/009)
+- [**TS-25: Technical Documentation**](https://kieranpotts.com/standards/025)
+- [**TS-26: Technical Writing Style Guide**](https://kieranpotts.com/standards/026)
