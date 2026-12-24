@@ -15,18 +15,14 @@ or run.
 
 ## Project structure
 
-- **`plans/`** — The delivery plans, one subdirectory per plan (`plans/<slug>/`).
-  `INDEX.md` lists plans in the order they were implemented. `TEMPLATE.md` is
-  the starting point for creating a new plan.
+- **`plans/`** — One directory per plan (`plans/<slug>/`). Use `TEMPLATE.md`
+  for new plans. `INDEX.md` lists completed and abandoned plans in merge order.
 
-- **`roadmap/INDEX.md`** is the ordered, living view of active milestones.
-  Unlike everything else in this repository, it is edited in place, not
-  appended to.
+- **`roadmap/INDEX.md`** — Draft and active milestones in priority order.
 
-- **`milestones/`** holds one file per milestone (`milestones/<slug>.md`).
-  A milestone groups one or more plans under a shared goal. It does not define
-  scope itself. `INDEX.md` lists settled milestones (ie. done and abandoned
-  ones). `TEMPLATE.md` is the starting point for creating a new milestone.
+- **`milestones/`** — One file per milestone (`milestones/<slug>.md`). Use
+  `TEMPLATE.md` for new milestones. `INDEX.md` lists completed and abandoned
+  milestones.
 
 - **`docs/`** — General guidelines for humans and agents to get the most out
   of the planning process.
@@ -62,9 +58,9 @@ Milestones: `DRAFT` → `ACTIVE` (a member plan is `PLANNED` or later) → `DONE
 
 6.  When work starts, move to `#in-progress`. Keep the breakdown current.
 
-7.  When all tasks ship (`DONE`) or the plan is dropped (`ABANDONED`), add it to
-    `plans/INDEX.md`, squash-merge as `update: <description> - DONE|ABANDONED`,
-    and close the discussion.
+7.  When all tasks ship (`DONE`) or the plan is dropped (`ABANDONED`),
+    squash-merge as `update: <description> - DONE|ABANDONED`. Close the
+    discussion and append the plan to `plans/INDEX.md` on `latest/main`.
 
 ### Milestones
 
@@ -113,7 +109,7 @@ Claude Code.
 ## References
 
 The following technical standards (TS) govern this project. Fetch and ingest
-the relevant standards as-and-when required for the task at hand.
+the relevant standards as needed for the task.
 
 - [**TS-9: Version Control**](https://kieranpotts.com/standards/009/AGENTS.md)
 - [**TS-25: Technical Documentation**](https://kieranpotts.com/standards/025/AGENTS.md)

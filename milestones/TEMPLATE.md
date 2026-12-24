@@ -11,16 +11,15 @@ DRAFT | ACTIVE | DONE | ABANDONED
 
 ## Goal
 
-A single-paragraph statement of the outcome this milestone represents.
-
-## Scope
-
-High-level scope, including the subdomains/services/repositories covered.
+Describe the outcome the plans share in one paragraph. Each plan defines
+its own scope.
 
 ## Plans
 
-The plans that make up this milestone. A plan MAY belong to more than one
-milestone.
+Link each existing plan by its permanent directory name. A plan MAY belong
+to more than one milestone. If the plans are still being drafted, add links
+as they become available.
 
-- [Plan title](../<slug>/) — PLANNED | IN PROGRESS | DONE | ABANDONED
-- [Plan title](../<slug>/) — PLANNED | IN PROGRESS | DONE | ABANDONED
+Replace the title, directory name, and status in this example.
+
+`[Plan title](../plans/<slug>/) — PLANNED`

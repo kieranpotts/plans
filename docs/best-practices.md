@@ -1,28 +1,28 @@
 # Best practices
 
-Guidance on scoping a plan and writing a task breakdown that earns its keep. For
+Guidance on scoping a plan and writing a useful task breakdown. For
 the lifecycle mechanics, see the [contributing guide](../CONTRIBUTING.md).
 
 ## Scoping a plan
 
-- **One plan, one goal.** A plan should have a single, statable outcome — what
+- **One plan, one goal.** A plan should have a single, clear outcome — what
   "done" looks like in one sentence. If you cannot write that sentence, it is
   probably two plans.
 
 - **Size it to a coherent body of work, not a single ticket.** A plan that
   decomposes into one task is not needed — open the ticket directly in the code
-  repository. A plan that sprawls across a dozen loosely-related goals is too
+  repository. A plan that sprawls across a dozen loosely related goals is too
   big to sequence meaningfully; split it.
 
-- **Name what is out-of-scope.** The `Scope` section should be explicit about
+- **Name what is out of scope.** The `Scope` section should be explicit about
   boundaries. A clear "not this" is what lets a reader judge whether the
   breakdown is complete.
 
 ## Writing the task breakdown
 
 - **One task, one repository.** Each task names exactly one target repository. A
-  unit of work that spans two repositories is two tasks with a dependency
-  between them.
+  unit of work that spans two repositories is two tasks. Add a dependency only
+  if one task must finish before the other can start.
 
 - **Link to the real tracker.** Every task links to its concrete issue or pull
   request in the code repository. That link owns the live status — do not
@@ -48,7 +48,7 @@ the lifecycle mechanics, see the [contributing guide](../CONTRIBUTING.md).
 
 - **Re-plan in the open.** When reality diverges from the plan — a task turns
   out unnecessary, a new dependency appears — update the breakdown and the
-  graph. The git history captures the change; that is the record.
+  graph. Git records the change.
 
 - **Don't let the plan become a status board.** Live status belongs in the
   linked trackers. The plan's job is the shape of the work, not its

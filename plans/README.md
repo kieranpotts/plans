@@ -10,7 +10,7 @@ Each plan is a directory:
 
 ```
 plans/
-├── INDEX.md          # The catalog of merged plans, in implementation order.
+├── INDEX.md          # The catalog of merged plans, in merge order.
 ├── TEMPLATE.md       # The starting point for a new plan.
 └── <slug>/           # The root directory for one discrete delivery plan.
     ├── README.md     # The main plan document.
@@ -35,7 +35,7 @@ plan's permanent identity – the directories are never renamed.
    `Dependency graph` orders the tasks across repositories.
 
 4. On merge — once the plan is done or abandoned — it is appended to the [plan
-   index](./INDEX.md), in implementation order. A plan is never deleted, even if
+   index](./INDEX.md). A plan is never deleted, even if
    abandoned.
 
 See the [contributing guide](../CONTRIBUTING.md) for the full process, and the

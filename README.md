@@ -5,77 +5,22 @@
 **A template for planning the implementation of changes** across a software
 system, via version control.
 
-This repository is the home of the delivery plans for [Project Name]. This
-repository answers _when, and in what order_, work gets done to implement a new
-set of [requirements](https://github.com/kieranpotts/specs) and
-[designs](https://github.com/kieranpotts/design). A plan answers "how do we
-get from the current system to the intended one?"
+A delivery plan for [Project Name] breaks a change into tasks and shows
+which tasks depend on work in other repositories. Each task links to an
+issue or pull request in one repository. Follow that link for current status.
 
-A plan is a self-contained body of work with a goal, a scope, and a
-decomposition into tasks. Each task lives in exactly one code repository and
-links out to the concrete issue or pull request there. That linked tracker – not
-this repository – owns the task's live status.
-
-This repository's value is the cross-repository decomposition and sequencing
-that no individual issue tracker can see across.
-
-A plan is a mutable working document while it is open, and becomes immutable
-once the work is done or abandoned. This history of an individual plan is
-tracked in Git.
-
-## Ecosystem
-
-This repository is one of six that form a coherent, version-controlled
-documentation ecosystem. Each answers a different question about a software
-system.
-
-- [**📋 Software Requirements Specification (SRS)**](https://github.com/kieranpotts/specs) \
-  Captures what the system does today, plus proposals being discussed to change
-  the requirements.
-
-- [**📐 Design Docs**](https://github.com/kieranpotts/design) \
-  Architectural views representing the as-is production system, plus proposals
-  to evolve the architecture to meet new requirements.
-
-- [**🗺️ Delivery Plans**](https://github.com/kieranpotts/plans) (this repository) \
-  Roadmaps, milestones, and the decomposition of work into independently
-  shippable increments.
-
-- [**💬 Requests for Comments (RFC)**](https://github.com/kieranpotts/rfc) \
-  An historical record of key design and technical decisions, plus active
-  proposals and their discussion threads.
-
-- [**🔍 Architecture Audits**](https://github.com/kieranpotts/audits) \
-  Point-in-time evaluations of the structural integrity of the code and data,
-  which drive refactoring work.
-
-- [**⚠️ Risk Register**](https://github.com/kieranpotts/risks) \
-  Security and privacy risks inherent in the system, and the implementation
-  status of mitigation strategies. Plus an archive of past threat modeling
-  workshop reports.
-
-In addition, the [**✨ Agent Skills**](https://github.com/kieranpotts/skills)
-collection offers composable agentic workflows that operate across all six
-repositories.
-
-This separation into dedicated repositories is intended for application software
-that spans multiple code repositories, and potentially multiple teams, where the
-requirements, decisions, designs, plans, audits, and risks are shared concerns
-that sit above any single codebase.
-
-For a standalone code repository – a small utility library, say – it may be
-better to fold all documentation into the same repository.
+Use the roadmap to see which milestones come next. For work in progress,
+see the [open pull requests](https://github.com/kieranpotts/plans/pulls).
+Plans become permanent records once completed or abandoned.
 
 ## Contents
 
 - [**Roadmap**](./roadmap/INDEX.md) \
-  The ordered, living view of active milestones — what's being delivered now,
+  Draft and active milestones in priority order — what's being delivered now,
   what's next, and what's under consideration.
 
 - [**Milestones**](./milestones/INDEX.md) \
-  Named groupings of one or more plans under a shared goal. A milestone
-  does not define scope itself — that stays with its member plans — it only
-  answers "which plans belong together, and in what order do they land."
+  Completed and abandoned milestones, with links to their plans.
 
   - The [`TEMPLATE`](./milestones/TEMPLATE.md) is the starting point for a new
     milestone.
@@ -83,8 +28,8 @@ better to fold all documentation into the same repository.
 - [**Plans**](./plans/) \
   The delivery plans, one directory per plan.
 
-  - The [`INDEX`](./plans/INDEX.md) lists plans in the order they were
-    implemented.
+  - The [`INDEX`](./plans/INDEX.md) lists completed and abandoned plans
+    in the order they were merged.
 
   - The [`TEMPLATE`](./plans/TEMPLATE.md) is the starting point for a new plan.
 
@@ -92,11 +37,39 @@ better to fold all documentation into the same repository.
   Step-by-step instructions for shepherding a plan through its lifecycle.
 
 - [**Agents**](./AGENTS.md) and [**Skills**](./.agents/skills/) \
-  Instructions for agents to manage the planning workflow with a high degree
-  of autonomy.
+  Guidance and reusable workflows for coding agents.
 
 - [**Documentation**](./docs/) \
   General guidance on how to get the most out of the planning process.
+
+## Ecosystem
+
+Use these six repositories to answer different questions about the same system.
+
+- [**📋 Software Requirements Specification (SRS)**](https://github.com/kieranpotts/specs) \
+  What does the system do today? What changes have been proposed?
+
+- [**📐 Design Docs**](https://github.com/kieranpotts/design) \
+  How is the production system structured, and how do its parts interact?
+
+- [**🗺️ Delivery Plans**](https://github.com/kieranpotts/plans) (this repository) \
+  Which tasks depend on each other, and what will ship next?
+
+- [**💬 Requests for Comments (RFCs)**](https://github.com/kieranpotts/rfc) \
+  Which technical options did the team consider, and why did it choose one?
+
+- [**🔍 Architecture Audits**](https://github.com/kieranpotts/audits) \
+  What structural problems did reviewers find in the code and data?
+
+- [**⚠️ Risk Register**](https://github.com/kieranpotts/risks) \
+  Which security and privacy risks remain, and how are they being managed?
+
+The [**✨ Agent Skills**](https://github.com/kieranpotts/skills) collection
+helps automate workflows across these repositories.
+
+Separate repositories are useful when several teams or codebases share the
+same documentation. For a standalone project, such as a small library, you
+can keep the documentation alongside the code.
 
 -----
 

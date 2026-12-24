@@ -3,68 +3,61 @@ Copy the "Summary" section from the plan document here.
 - Discussion thread: [Link] (REQUIRED)
 
 > [!IMPORTANT]
-> Please use the discussion thread linked above, not comments on this pull
-> request, to provide feedback on this plan. This keeps the PR thread focused on
-> the edit history of the plan document.
+> Discuss the plan in the linked thread. Use PR comments for edits
+> to the documents.
 
 ----
 
 ## Checklist
 
-The author(s) of the plan MUST update this checklist as it moves through its
-lifecycle. They MUST NOT merge this PR before the plan is decided — either
-`DONE` (every task has shipped) or `ABANDONED`. A plan stays open through
-implementation. See the [contributing guidelines](../CONTRIBUTING.md) for more
-details about state transitions.
+Plan authors MUST keep this checklist current. Keep the PR open through
+implementation. See the [plan lifecycle](../CONTRIBUTING.md#lifecycle).
 
-On opening this PR (open it as a draft):
+### Open a draft PR
 
 - [ ] The branch is named `latest/plan/<slug>`.
 - [ ] The plan is saved at `plans/<slug>/README.md`, with the metadata header
-  filled in.
+      filled in.
 - [ ] Supporting artifacts live under `plans/<slug>/` and are referenced from
-  the plan's `README.md`.
+      the plan's `README.md`.
 - [ ] An associated discussion thread is opened and linked (both above and in
-  the plan document's `Discussion thread` field).
+      the plan document's `Discussion thread` field).
 - [ ] The plan document's `Status` is `DRAFT`.
 
-Move from **`DRAFT`** to **`#planned`** when:
+### Agree on the plan (`DRAFT` → `PLANNED`)
 
 - [ ] The `Task breakdown` is complete: every row has a stable ID, a short
-  imperative title, exactly one target repository, a link to its concrete
-  tracker item, and its dependencies.
+      imperative title, exactly one target repository, a link to its concrete
+      tracker item, and its dependencies.
 - [ ] The `Dependency graph` matches the `Depends on` column.
 - [ ] No generic template text or unfilled placeholders remain.
 - [ ] The plan is written in American English.
 - [ ] The plan document's `Status` is updated to `PLANNED`.
-- [ ] The PR is marked "ready for review" (taken out of draft status).
+- [ ] The PR is ready for review and labeled `#planned`.
 
-Move from **`#planned`** to **`#in-progress`** when:
+### Start work (`PLANNED` → `IN PROGRESS`)
 
 - [ ] Implementation has started.
-- [ ] The plan document's `Status` is updated to `IN PROGRESS`.
+- [ ] Set `Status` to `IN PROGRESS` and replace `#planned` with `#in-progress`.
 
-Keep the breakdown current while the plan is in progress:
+### During implementation
 
-- [ ] Tasks added, dropped, or re-sequenced as reality unfolds, with the
-  dependency graph updated to match.
-- [ ] Task IDs left untouched — re-sequencing changes the `Depends on` column,
-  never the IDs.
-- [ ] No live task status recorded in the plan. That belongs in each task's
-  linked tracker.
+- [ ] Update the task breakdown and graph together when dependencies change.
+- [ ] Keep task IDs stable.
+- [ ] Track each task's status in its linked issue or pull request.
 
-Merge this PR when the plan is decided:
+### Merge the plan
 
-- [ ] Every task has shipped (`DONE`), or the plan is dropped (`ABANDONED`).
-- [ ] The plan document's `Status` is updated to `DONE` or `ABANDONED`.
-- [ ] The PR is squash-merged, with the commit message
-  `update: <description> - DONE|ABANDONED`.
-- [ ] The associated discussion thread is closed.
-- [ ] _After the merge_, the plan is appended to `plans/INDEX.md` on `latest/main`.
+- [ ] Every task has shipped, or the plan records why it was abandoned.
+- [ ] Set `Status` and replace the current label with the matching pair
+      (`DONE` and `#done`, or `ABANDONED` and `#abandoned`).
+- [ ] Squash-merge with the message `update: <description> - DONE|ABANDONED`.
+- [ ] Close the discussion thread.
 
-After merging, complete these tasks:
+### After merging
 
-- Delete the `latest/plan/*` branch.
+- [ ] Append the plan to `plans/INDEX.md` on `latest/main`.
+- [ ] Delete the `latest/plan/<slug>` branch.
 
 > [!IMPORTANT]
 > A plan MUST NOT be merged into `latest/main` until it is decided. Abandoned

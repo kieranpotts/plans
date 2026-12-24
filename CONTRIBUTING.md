@@ -2,34 +2,24 @@
 
 <!-- Agents MUST read `./AGENTS.md`. This document is primarily for humans. -->
 
-These contributing guidelines provide step-by-step instructions for planning the
-implementation of changes to the system.
+Technical teams maintain delivery plans. Anyone with write access can draft
+a plan. See the [planning guide](./docs/) for help breaking work into tasks
+and identifying dependencies.
 
-The focus here is on the mechanics and guardrails of the planning process. See
-the [documentation](./docs/) for more general guidance on how to get the most
-out of it.
-
-Delivery plans are produced and maintained by the technical teams. Anyone with
-write access to this repository may draft a plan.
-
-****
-The capitalized words REQUIRED, MUST, MUST NOT, RECOMMENDED, SHOULD,
-SHOULD NOT, OPTIONAL, and MAY herein are to be interpreted as described
-in [IETF RFC 2119](https://www.ietf.org/rfc/rfc2119.txt).
-****
+> [!IMPORTANT]
+> The terms REQUIRED, MUST, MUST NOT, RECOMMENDED, SHOULD, SHOULD NOT,
+> OPTIONAL, and MAY have the meanings defined in
+> [IETF RFC 2119](https://www.ietf.org/rfc/rfc2119.txt).
 
 ## Lifecycle
 
-Each plan moves through a defined state machine. The current state is shown in
-the plan document's `Status` field. In addition, to make it easier to search
-and filter new plans, corresponding labels are applied to open pull requests:
-`#planned`, `#in-progress`, etc.
-
-The states are:
+Record the current state in the document's `Status` field. From the first
+review onward, keep the pull request (PR) label in sync with that field.
+Replace the previous state label at each transition.
 
 - `DRAFT`: The plan is being written.
 
-- `PLANNED`: The decomposition is complete and open for review. Work has not yet
+- `PLANNED`: The team has agreed on the task breakdown. Work has not yet
   started.
 
 - `IN PROGRESS`: Implementation is underway. Tasks are being delivered through
@@ -39,8 +29,7 @@ The states are:
 
 - `ABANDONED`: The plan is dropped before completion.
 
-The following state transitions are permitted. They are intended to be simple,
-memorable, and easy to enforce through automation and agentic workflows.
+The diagram and table show all permitted transitions.
 
 ```mermaid
 stateDiagram-v2
@@ -59,9 +48,9 @@ stateDiagram-v2
 | From          | To            | Condition                            |
 | ------------- | ------------- | ------------------------------------ |
 | _(new)_       | `DRAFT`       | Initial scaffolding.                 |
-| `DRAFT`       | `PLANNED`     | Decomposition complete.              |
+| `DRAFT`       | `PLANNED`     | Task breakdown agreed.               |
 | `PLANNED`     | `IN PROGRESS` | Implementation started.              |
-| `IN PROGRESS` | `DONE`        | Implementation complete.             |
+| `IN PROGRESS` | `DONE`        | Every task has shipped.              |
 | `PLANNED`     | `ABANDONED`   | Dropped before implementation began. |
 | `IN PROGRESS` | `ABANDONED`   | Dropped before work completed.       |
 
@@ -70,13 +59,9 @@ and MUST NOT skip states.
 
 ## Milestones and roadmap
 
-A milestone is a named grouping of one or more plans under a shared goal. Scope,
-breakdown, and delivery status all continue to live on the member plans. A
-milestone only answers "which plans belong together, and roughly when do they
-land."
-
-Milestones share the plan state machine, minus the intermediate states a
-grouping doesn't need.
+A milestone groups plans that share a goal. Each plan defines its scope,
+tasks, and delivery status. The milestone records which plans belong
+together and the roadmap shows their relative priority.
 
 ```mermaid
 stateDiagram-v2
@@ -98,23 +83,18 @@ stateDiagram-v2
 | `DRAFT`   | `ABANDONED` | Dropped before any member plan started.         |
 | `ACTIVE`  | `ABANDONED` | Dropped before every member plan completed.     |
 
-The [roadmap](./roadmap/INDEX.md) is the ordered, living view of every
-`DRAFT` and `ACTIVE` milestone, grouped into `Now` / `Next` / `Later`. It is
-a single file, edited in place. Milestones can be reordered and re-prioritized
-here, without touching the milestone documents themselves.
+The [roadmap](./roadmap/INDEX.md) lists all `DRAFT` and `ACTIVE` milestones
+under `Now`, `Next`, or `Later`. Reorder them directly in the roadmap.
 
 1.  Copy the [milestone template](./milestones/TEMPLATE.md) to
     `milestones/<slug>.md`. Fill in the metadata header and the `Goal`.
     Link any plans that already exist under `Plans`. Add more as they
     are drafted.
 
-2.  Add a row for the milestone to `roadmap/INDEX.md`, in whichever bucket
-    reflects current thinking.
+2.  Add the milestone to the appropriate section of `roadmap/INDEX.md`.
 
-3.  As member plans move through their own lifecycle, keep the milestone's
-    `Plans` list current. Move the milestone between buckets, or
-    reorder it within a bucket, as priorities shift. This is expected to
-    happen often and needs no review ceremony beyond the normal PR flow.
+3.  Set the milestone to `ACTIVE` when the first plan reaches `PLANNED`.
+    Keep its `Plans` list and roadmap position current through pull requests.
 
 4.  When every member plan reaches `DONE`, mark the milestone `DONE`. If the
     milestone is dropped before that, mark it `ABANDONED`. Either way, remove
@@ -124,8 +104,7 @@ here, without touching the milestone documents themselves.
 
 > [!TIP]
 > [Agent skills](./.agents/skills/) are available to help automate some steps in
-> this workflow. It is RECOMMENDED to use agents to drive state transitions.
-> Doing so helps to maintain consistency.
+> this workflow. Using agents for state transitions is RECOMMENDED.
 
 1.  Branch off `latest/main` as `latest/plan/<slug>`.
 
@@ -140,24 +119,25 @@ here, without touching the milestone documents themselves.
     `Depends on` column.
 
 4.  Commit and open the pull request as a draft, titled `create: <description>`,
-    where `<description>` is a short prose title written full lowercase.
+    where `<description>` is a short prose title written in lowercase.
 
 5.  Open a [discussion thread](https://github.com/kieranpotts/plans/discussions),
     filed under the `Plans` discussion category, and link it from the plan
     doc's `Discussion thread` field, and from the pull request description.
 
 6.  Keep the pull request in draft while you refine the breakdown. When it is
-    complete and agreed, mark the PR ready for review and apply the `#planned`
-    label.
+    complete and agreed, set `Status` to `PLANNED`, mark the PR ready for
+    review, and apply `#planned`.
 
-7.  When work starts, move the plan to `#in-progress`. Deliver each task
-    through its linked tracker in the relevant code repository. As reality
-    unfolds, keep the breakdown and dependency graph current – add, drop, or
-    re-sequence tasks.
+7.  When work starts, set `Status` to `IN PROGRESS` and replace `#planned`
+    with `#in-progress`. Update the breakdown and graph as tasks change.
 
-8.  When every task has shipped, mark the plan `DONE`, squash-merge it to
-   `latest/main`, and append it to the [plans index](./plans/INDEX.md). If the
-    plan is dropped, mark it `ABANDONED` and do the same.
+8.  When every task has shipped, set `Status` to `DONE` and change the label
+    to `#done`. If you drop a planned or ongoing plan, record why, set
+    `Status` to `ABANDONED`, and change the label to `#abandoned`.
+
+9.  Squash-merge the pull request, close the discussion, and append the plan
+    to the [plan index](./plans/INDEX.md) on `latest/main`.
 
 ## Rules
 
@@ -177,8 +157,8 @@ here, without touching the milestone documents themselves.
 
 - The `Dependency graph` MUST stay in sync with the `Depends on` column.
 
-- Upstream linkage SHOULD be loose and reference-only, via the `References`
-  section.
+- Plans SHOULD cite related requirements, RFCs, and designs in `References`
+  without copying their content.
 
 - A plan MUST NOT be merged into `latest/main` until it is decided – done or
   abandoned.
@@ -212,27 +192,21 @@ here, without touching the milestone documents themselves.
 
 ### Pre-commit hooks
 
-It is RECOMMENDED to install the [pre-commit](https://pre-commit.com) framework
-to enable local validation hooks before committing. You need only to run the
-following command once to install pre-commit system-wide:
+The [pre-commit](https://pre-commit.com) framework is RECOMMENDED for
+local validation. Install it once for your user account.
 
 ```bash
 pipx install pre-commit
 ```
 
-Then install the pre-commit hooks in every local repository where you want
-pre-commit checks to be run:
+Run the following command in each repository where you want to enable checks.
 
 ```bash
 pre-commit install
 ```
 
-This installs all hook types declared in `.pre-commit-config.yaml`
-(`pre-commit`, `commit-msg`).
-
-Edit `./.pre-commit-config.yaml` to configure the pre-commit validation checks
-you want for your project. See the [pre-commit](https://pre-commit.com) docs for
-details.
+This installs the `pre-commit` and `commit-msg` hooks. To change which checks
+run, edit [the pre-commit configuration](./.pre-commit-config.yaml).
 
 ## Contributor license agreement
 

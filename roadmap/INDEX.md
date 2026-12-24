@@ -1,14 +1,11 @@
 # Roadmap
 
-This is a forward-looking, ordered view of active milestones.
+List `DRAFT` and `ACTIVE` milestones in priority order. Move them within or
+between sections as priorities change. Leave dates off the roadmap.
 
-The roadmap changes shape frequently. It is a single, living document, edited in
-place. There is no other content in this directory besides this one file.
-
-A milestone appears here for as long as it is `DRAFT` or `ACTIVE`. Once
-every plan within the scope of a milestone is settled, the milestone itself
-transitions to `DONE` (or `ABANDONED`) and it is moved from here to the log of
-[past milestone's reached](../milestones/INDEX.md).
+When every member plan is `DONE`, mark the milestone `DONE`. If the team
+drops the milestone, mark it `ABANDONED`. In either case, move it to the
+[milestone index](../milestones/INDEX.md) in the same change.
 
 ## Now
 

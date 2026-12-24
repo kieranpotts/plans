@@ -13,37 +13,31 @@ DRAFT | PLANNED | IN PROGRESS | DONE | ABANDONED
 
 ## References
 
-_Link out to upstream artifacts this plan implements. Cite by URL or index
-number._
+_Link to the requirements, decisions, and designs that informed the plan._
 
-- Implements: SRS #NNNN, ...
-- Informed by: RFC #NNNN, ...
-- Targets design: <link to design doc / view>, ...
-- Related plans: #... (in-flight) or NNNN (completed, by INDEX number)
+- Implements: SRS proposal NNNN
+- Informed by: RFC NNNN
+- Targets design: Link to the relevant architectural view
+- Related plans: Link to each open pull request or merged plan directory
 
 ## Summary
 
-_A short, single-paragraph statement of what this plan delivers and why it is
-being undertaken now. What does "done" look like?_
+_What will this plan deliver, why now, and how will you know it is done?_
 
 ## Scope
 
-_What is included in this plan, and — just as important — what is explicitly out
-of scope. Name the boundaries so the breakdown below can be judged complete._
+_What work does the plan include? What falls outside its scope?_
 
 ## Approach
 
-_A short narrative of the implementation strategy: the order of attack, the
-sequencing rationale, any phasing (eg. behind a feature flag, staged rollout),
-and the key risks or unknowns that shape the plan. This is the prose that the
-task tree below makes concrete._
+_Explain why the tasks follow this order. Describe any rollout phases,
+risks, and unresolved decisions that affect the sequence._
 
 ## Task breakdown
 
-_Decompose the plan into units of work ("tasks") that target exactly one code
-repository. Link out to concrete issues and/or PRs – these track the live status
-of each task's implementation. Keep `Depends on` accurate – it is what the
-dependency graph, below, is built from._
+_Give each task a stable ID in creation order. Name one repository and
+link to its issue or pull request for live status. List the tasks that
+must finish before this one can start under `Depends on`._
 
 | ID  | Task | Repo | Tracker | Depends on |
 | --- | ---- | ---- | ------- | ---------- |
@@ -53,6 +47,9 @@ dependency graph, below, is built from._
 | T04 | Short imperative title | owner/repo | owner/repo#NN | T02, T03 |
 
 ## Dependency graph
+
+_Draw an arrow from each prerequisite to the task that depends on it.
+Here, T02 and T03 can run in parallel after T01. T04 needs both._
 
 ```mermaid
 graph LR
@@ -64,5 +61,4 @@ graph LR
 
 ## Open questions
 
-_Unresolved questions, decisions deferred, or items parked as out-of-scope that
-will need a plan of their own later._
+_Which questions remain open? Which decisions or tasks need a separate plan?_
