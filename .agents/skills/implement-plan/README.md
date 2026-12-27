@@ -63,16 +63,16 @@ flowchart LR
 
 ## Related skills
 
-- [**propose-plan**](../propose-plan/) \
-  Moves the plan into `PLANNED`, the only state this skill accepts as input.
+- [**propose-plan**](../propose-plan/) — Moves the plan into `PLANNED`, the
+  only state this skill accepts as input.
 
-- [**complete-plan**](../complete-plan/) \
-  Settles the plan as `DONE` once every task it tracks has shipped.
+- [**complete-plan**](../complete-plan/) — Settles the plan as `DONE` once
+  every task it tracks has shipped.
 
-- [**abandon-plan**](../abandon-plan/) \
-  The other exit from `IN PROGRESS`, for work dropped part-way through.
+- [**abandon-plan**](../abandon-plan/) — The other exit from `IN PROGRESS`,
+  for work dropped part-way through.
 
 ## References
 
-- [CONTRIBUTING.md](../../../CONTRIBUTING.md) \
-  The workflow and lifecycle rules this skill automates.
+- [CONTRIBUTING.md](../../../CONTRIBUTING.md) — The workflow and lifecycle
+  rules this skill automates.

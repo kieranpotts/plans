@@ -61,15 +61,13 @@ flowchart LR
 
 ## Related skills
 
-- [**implement-plan**](../implement-plan/) \
-  Moves the plan into `IN PROGRESS`, the only state this skill accepts as
-  input.
+- [**implement-plan**](../implement-plan/) — Moves the plan into `IN PROGRESS`,
+  the only state this skill accepts as input.
 
-- [**abandon-plan**](../abandon-plan/) \
-  The other terminal transition, for a plan dropped before every task
-  shipped.
+- [**abandon-plan**](../abandon-plan/) — The other terminal transition, for a
+  plan dropped before every task shipped.
 
 ## References
 
-- [CONTRIBUTING.md](../../../CONTRIBUTING.md) \
-  The workflow and lifecycle rules this skill automates.
+- [CONTRIBUTING.md](../../../CONTRIBUTING.md) — The workflow and lifecycle
+  rules this skill automates.

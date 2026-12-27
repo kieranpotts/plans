@@ -15,53 +15,51 @@ Plans become permanent records once completed or abandoned.
 
 ## Contents
 
-- [**Roadmap**](./roadmap/INDEX.md) \
-  Draft and active milestones in priority order — what's being delivered now,
-  what's next, and what's under consideration.
+- [**Roadmap**](./roadmap/INDEX.md) — Draft and active milestones in priority
+  order — what's being delivered now, what's next, and what's under
+  consideration.
 
-- [**Milestones**](./milestones/INDEX.md) \
-  Completed and abandoned milestones, with links to their plans.
+- [**Milestones**](./milestones/INDEX.md) — Completed and abandoned milestones,
+  with links to their plans.
 
-  - The [`TEMPLATE`](./milestones/TEMPLATE.md) is the starting point for a new
-    milestone.
+  - Use the [`TEMPLATE`](./milestones/TEMPLATE.md) to start a new milestone.
 
-- [**Plans**](./plans/) \
-  The delivery plans, one directory per plan.
+- [**Plans**](./plans/) — The delivery plans, one directory per plan.
 
   - The [`INDEX`](./plans/INDEX.md) lists completed and abandoned plans
     in the order they were merged.
 
-  - The [`TEMPLATE`](./plans/TEMPLATE.md) is the starting point for a new plan.
+  - Use the [`TEMPLATE`](./plans/TEMPLATE.md) to start a new plan.
 
-- [**Contributing**](./CONTRIBUTING.md) \
-  Step-by-step instructions for shepherding a plan through its lifecycle.
+- [**Contributing**](./CONTRIBUTING.md) — Step-by-step instructions for
+  shepherding a plan through its lifecycle.
 
-- [**Agents**](./AGENTS.md) and [**Skills**](./.agents/skills/) \
-  Guidance and reusable workflows for coding agents.
+- [**Agents**](./AGENTS.md) and [**Skills**](./.agents/skills/) — Guidance and
+  reusable workflows for coding agents.
 
-- [**Documentation**](./docs/) \
-  General guidance on how to get the most out of the planning process.
+- [**Documentation**](./docs/) — General guidance on how to get the most out
+  of the planning process.
 
 ## Ecosystem
 
 Use these six repositories to answer different questions about the same system.
 
-- [**📋 Software Requirements Specification (SRS)**](https://github.com/kieranpotts/specs) \
+- [**📋 Software Requirements Specification (SRS)**](https://github.com/kieranpotts/specs) —
   What does the system do today? What changes have been proposed?
 
-- [**📐 Design Docs**](https://github.com/kieranpotts/design) \
+- [**📐 Design Docs**](https://github.com/kieranpotts/design) —
   How is the production system structured, and how do its parts interact?
 
-- [**🗺️ Delivery Plans**](https://github.com/kieranpotts/plans) (this repository) \
+- [**🗺️ Delivery Plans**](https://github.com/kieranpotts/plans) (this repository) —
   Which tasks depend on each other, and what will ship next?
 
-- [**💬 Requests for Comments (RFCs)**](https://github.com/kieranpotts/rfc) \
+- [**💬 Requests for Comments (RFCs)**](https://github.com/kieranpotts/rfc) —
   Which technical options did the team consider, and why did it choose one?
 
-- [**🔍 Architecture Audits**](https://github.com/kieranpotts/audits) \
+- [**🔍 Architecture Audits**](https://github.com/kieranpotts/audits) —
   What structural problems did reviewers find in the code and data?
 
-- [**⚠️ Risk Register**](https://github.com/kieranpotts/risks) \
+- [**⚠️ Risk Register**](https://github.com/kieranpotts/risks) —
   Which security and privacy risks remain, and how are they being managed?
 
 The [**✨ Agent Skills**](https://github.com/kieranpotts/skills) collection

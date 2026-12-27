@@ -67,21 +67,19 @@ flowchart LR
 
 ## Related skills
 
-- [**propose-plan**](../propose-plan/) \
-  Moves the plan into `PLANNED`, one of the two states this skill accepts as
-  input.
+- [**propose-plan**](../propose-plan/) — Moves the plan into `PLANNED`, one of
+  the two states this skill accepts as input.
 
-- [**implement-plan**](../implement-plan/) \
-  Moves the plan into `IN PROGRESS`, the other state this skill accepts.
+- [**implement-plan**](../implement-plan/) — Moves the plan into `IN PROGRESS`,
+  the other state this skill accepts.
 
-- [**complete-plan**](../complete-plan/) \
-  The other terminal transition, for a plan whose every task shipped.
+- [**complete-plan**](../complete-plan/) — The other terminal transition, for
+  a plan whose every task shipped.
 
-- [**draft-plan**](../draft-plan/) \
-  Opens the plan. A plan still in `DRAFT` is not abandoned; its pull request
-  is simply closed.
+- [**draft-plan**](../draft-plan/) — Opens the plan. A plan still in `DRAFT`
+  is not abandoned; its pull request is simply closed.
 
 ## References
 
-- [CONTRIBUTING.md](../../../CONTRIBUTING.md) \
-  The workflow and lifecycle rules this skill automates.
+- [CONTRIBUTING.md](../../../CONTRIBUTING.md) — The workflow and lifecycle
+  rules this skill automates.

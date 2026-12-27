@@ -62,16 +62,16 @@ flowchart LR
 
 ## Related skills
 
-- [**draft-plan**](../draft-plan/) \
-  Opens the draft pull request that this skill takes out of draft.
+- [**draft-plan**](../draft-plan/) — Opens the draft pull request that this
+  skill takes out of draft.
 
-- [**implement-plan**](../implement-plan/) \
-  Picks the plan up from `PLANNED` once work actually starts.
+- [**implement-plan**](../implement-plan/) — Picks the plan up from `PLANNED`
+  once work actually starts.
 
-- [**abandon-plan**](../abandon-plan/) \
-  The other exit from `PLANNED`, for a plan agreed but never started.
+- [**abandon-plan**](../abandon-plan/) — The other exit from `PLANNED`, for a
+  plan agreed but never started.
 
 ## References
 
-- [CONTRIBUTING.md](../../../CONTRIBUTING.md) \
-  The workflow and lifecycle rules this skill automates.
+- [CONTRIBUTING.md](../../../CONTRIBUTING.md) — The workflow and lifecycle
+  rules this skill automates.

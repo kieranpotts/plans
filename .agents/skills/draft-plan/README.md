@@ -59,15 +59,14 @@ flowchart LR
 
 ## Related skills
 
-- [**propose-plan**](../propose-plan/) \
-  Takes the draft pull request this skill opened out of draft, once the task
-  breakdown is complete.
+- [**propose-plan**](../propose-plan/) — Takes the draft pull request this
+  skill opened out of draft, once the task breakdown is complete.
 
-- [**abandon-plan**](../abandon-plan/) \
-  Drops a plan that was drafted and agreed but is no longer wanted. A plan
-  still in `DRAFT` is not abandoned; its pull request is simply closed.
+- [**abandon-plan**](../abandon-plan/) — Drops a plan that was drafted and
+  agreed but is no longer wanted. A plan still in `DRAFT` is not abandoned. Its
+  pull request is simply closed.
 
 ## References
 
-- [CONTRIBUTING.md](../../../CONTRIBUTING.md) \
-  The workflow and lifecycle rules this skill automates.
+- [CONTRIBUTING.md](../../../CONTRIBUTING.md) — The workflow and lifecycle
+  rules this skill automates.
