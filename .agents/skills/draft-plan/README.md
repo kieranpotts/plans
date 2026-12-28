@@ -28,6 +28,12 @@ from them. It is therefore not suitable for unattended runs.
 
 > Plan this
 
+## Outcomes
+
+You get a `latest/plan/<slug>` branch holding `plans/<slug>/README.md`, with its
+metadata filled in. A draft pull request and a discussion thread are open and
+linked to each other. The task breakdown is left for you to write.
+
 ## Recommended models
 
 A mid-tier model with strong prose output is best suited to this skill. The
@@ -43,9 +49,9 @@ marking the plan ready for review.
 ```mermaid
 flowchart LR
   %% Node labels and classes.
-  this["🤖🧑<br/>draft-plan"]:::anthropic
+  this["🤖<br/>draft-plan"]:::agentic
   write["🧑<br/>write the task<br/>breakdown"]:::anthropic
-  after["🤖🧑<br/>propose-plan"]:::anthropic
+  after["🤖<br/>propose-plan"]:::agentic
 
   %% Main workflow sequence.
   this ==> write
@@ -53,8 +59,9 @@ flowchart LR
 
   %% Class definitions.
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
-  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:2px
-  classDef anthropic fill:#fff3cd,stroke:#856404,color:#856404,stroke-width:1px,stroke-dasharray:2 3
+  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:1px
+  classDef interactive fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px,stroke-dasharray:6 3
+  classDef anthropic fill:#d4edda,stroke:#155724,color:#155724,stroke-width:2px,stroke-dasharray:6 3
 ```
 
 ## Related skills

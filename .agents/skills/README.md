@@ -38,12 +38,12 @@ two terminal skills always ask for explicit confirmation before merging.
 
 ```mermaid
 flowchart LR
-  draft["🤖🧑<br/><b>draft-plan</b>"]:::anthropic
+  draft["🤖<br/><b>draft-plan</b>"]:::agentic
   write["🧑<br/>plan the decomposition<br/>of tasks"]:::anthropic
-  propose["🤖🧑<br/><b>propose-plan</b>"]:::anthropic
-  implement["🤖🧑<br/><b>implement-plan</b>"]:::anthropic
-  complete["🤖🧑<br/><b>complete-plan</b>"]:::anthropic
-  abandon["🤖🧑<br/><b>abandon-plan</b>"]:::anthropic
+  propose["🤖<br/><b>propose-plan</b>"]:::agentic
+  implement["🤖<br/><b>implement-plan</b>"]:::agentic
+  complete["🤖🧑<br/><b>complete-plan</b>"]:::interactive
+  abandon["🤖🧑<br/><b>abandon-plan</b>"]:::interactive
 
   draft ==> write
   write ==> propose
@@ -53,8 +53,9 @@ flowchart LR
   implement ==> abandon
 
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
-  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:2px
-  classDef anthropic fill:#fff3cd,stroke:#856404,color:#856404,stroke-width:2px,stroke-dasharray:2 3
+  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:1px
+  classDef interactive fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px,stroke-dasharray:6 3
+  classDef anthropic fill:#d4edda,stroke:#155724,color:#155724,stroke-width:2px,stroke-dasharray:6 3
 ```
 
 The agent skills in this project are focused on the mechanics of managing the

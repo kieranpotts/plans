@@ -19,18 +19,17 @@ Do not decompose the work into tasks — the breakdown is the user's to write.
 
 ## Parameters
 
-Determine the following information from the surrounding context and
-environment, if possible. If you're uncertain about the required parameters,
-prompt the user for clarification.
+Infer the inputs from the conversation, working directory, and environment.
+Ask the user if a required input is missing or ambiguous.
 
-- **Goal and scope — REQUIRED.** What the body of work is meant to achieve,
-  and where its boundaries lie.
+- **Goal and scope (REQUIRED)** — What the body of work is meant to achieve, and
+  where its boundaries lie.
 
-- **Target repositories — REQUIRED.** The code repositories the plan is
-  expected to touch. Every task must eventually name exactly one of them, so
-  an empty list means the work is not yet understood well enough to plan.
+- **Target repositories (REQUIRED)** — The code repositories the plan is
+  expected to touch. Every task must eventually name exactly one of them, so an
+  empty list means the work is not yet understood well enough to plan.
 
-- **Upstream artifacts — OPTIONAL.** Spec proposals, RFCs, or design documents
+- **Upstream artifacts (OPTIONAL)** — Spec proposals, RFCs, or design documents
   that motivate the plan. Seed these into the document's `References` section
   when the user names them.
 
@@ -51,7 +50,7 @@ prompt the user for clarification.
   placeholders, and `plans/INDEX.md` MUST be unchanged — a plan is indexed
   only once it is merged.
 
-## Instructions
+## Step-by-step instructions
 
 1.  Establish the goal, scope, and target repositories of the work. Prompt the
     user for anything missing.
@@ -88,13 +87,13 @@ prompt the user for clarification.
     - Leave `Plan PR` and `Discussion thread` blank for now.
 
     Leave `Summary`, `Scope`, `Approach`, `Task breakdown`, and
-    `Dependency graph` as template placeholders. You MAY seed `References`
-    with any upstream artifacts the user named.
+    `Dependency graph` as template placeholders. Seed `References` with any
+    upstream artifacts the user named.
 
 7.  Commit, push, and open a draft pull request.
 
     ```sh
-    git add latest/plans/<slug>/
+    git add plans/<slug>/
     git commit -m "create: <description>"
     git push -u origin latest/plan/<slug>
     gh pr create --draft --title "create: <description>" --fill
@@ -107,7 +106,8 @@ prompt the user for clarification.
     commit and push.
 
     ```sh
-    git commit -am "chore: link plan PR"
+    git add plans/<slug>/
+    git commit -m "chore: link plan PR"
     git push
     ```
 
@@ -153,7 +153,8 @@ prompt the user for clarification.
     Then commit and push the document change.
 
     ```sh
-    git commit -am "chore: link discussion thread"
+    git add plans/<slug>/
+    git commit -m "chore: link discussion thread"
     git push
     ```
 

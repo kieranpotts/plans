@@ -30,6 +30,12 @@ plan's own branch to avoid the prompt.
 Run it on a `latest/plan/<slug>` branch, or from `latest/main` to pick from
 the open draft pull requests.
 
+## Outcomes
+
+If the plan passes the check, its status is `PLANNED`, and its pull request is
+out of draft and labeled `#planned`. If it doesn't, the agent lists what's
+missing and changes nothing.
+
 ## Recommended models
 
 A mid-tier model is sufficient for this skill. It applies a readiness gate to
@@ -44,10 +50,10 @@ decomposition is refined.
 ```mermaid
 flowchart LR
   %% Node labels and classes.
-  before["🤖🧑<br/>draft-plan"]:::anthropic
+  before["🤖<br/>draft-plan"]:::agentic
   write["🧑<br/>write the task<br/>breakdown"]:::anthropic
-  this["🤖🧑<br/>propose-plan"]:::anthropic
-  after["🤖🧑<br/>implement-plan"]:::anthropic
+  this["🤖<br/>propose-plan"]:::agentic
+  after["🤖<br/>implement-plan"]:::agentic
 
   %% Main workflow sequence.
   before ==> write
@@ -56,8 +62,9 @@ flowchart LR
 
   %% Class definitions.
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
-  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:2px
-  classDef anthropic fill:#fff3cd,stroke:#856404,color:#856404,stroke-width:1px,stroke-dasharray:2 3
+  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:1px
+  classDef interactive fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px,stroke-dasharray:6 3
+  classDef anthropic fill:#d4edda,stroke:#155724,color:#155724,stroke-width:2px,stroke-dasharray:6 3
 ```
 
 ## Related skills

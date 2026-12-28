@@ -20,11 +20,10 @@ tasks.
 
 ## Parameters
 
-Determine the following information from the surrounding context and
-environment, if possible. If you're uncertain about the required parameters,
-prompt the user for clarification.
+Infer the inputs from the conversation, working directory, and environment.
+Ask the user if a required input is missing or ambiguous.
 
-- **Target plan — REQUIRED.** Infer it from the checked-out branch
+- **Target plan (REQUIRED)** — Infer it from the checked-out branch
   (`latest/plan/<slug>`). If on `latest/main`, list the `#planned` pull requests
   and ask the user to choose.
 
@@ -38,14 +37,14 @@ prompt the user for clarification.
 - The discussion thread MUST remain open, since feedback continues to gather
   there while the plan evolves.
 
-- No code repository MUST have been touched, and no task tracker item MUST
+- Code repositories MUST NOT have been touched, and task tracker items MUST NOT
   have been opened, edited, or closed. The only change is to this repository's
   plan document and its pull request.
 
 - The pull request MUST NOT be merged, since `IN PROGRESS` is not a terminal
   state.
 
-## Instructions
+## Step-by-step instructions
 
 1.  Identify the plan and its pull request.
 
@@ -79,7 +78,8 @@ prompt the user for clarification.
 6.  Commit and push.
 
     ```sh
-    git commit -am "chore: start <description>"
+    git add plans/<slug>/
+    git commit -m "chore: start <description>"
     git push
     ```
 

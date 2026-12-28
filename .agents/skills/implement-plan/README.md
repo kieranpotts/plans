@@ -31,6 +31,12 @@ plan's own branch to avoid the prompt.
 Run it on a `latest/plan/<slug>` branch, or from `latest/main` to pick from the
 `#planned` pull requests.
 
+## Outcomes
+
+The plan's status is `IN PROGRESS` and its pull request is labeled
+`#in-progress`. The pull request and the discussion thread both stay open. If
+the plan isn't ready to start, the agent says why and changes nothing.
+
 ## Recommended models
 
 A fast, cheap model is sufficient for this skill. It is a mechanical state
@@ -45,10 +51,10 @@ records.
 ```mermaid
 flowchart LR
   %% Node labels and classes.
-  before["🤖🧑<br/>propose-plan"]:::anthropic
-  this["🤖🧑<br/>implement-plan"]:::anthropic
+  before["🤖<br/>propose-plan"]:::agentic
+  this["🤖<br/>implement-plan"]:::agentic
   deliver["🧑<br/>deliver tasks in<br/>code repositories"]:::anthropic
-  after["🤖🧑<br/>complete-plan"]:::anthropic
+  after["🤖🧑<br/>complete-plan"]:::interactive
 
   %% Main workflow sequence.
   before ==> this
@@ -57,8 +63,9 @@ flowchart LR
 
   %% Class definitions.
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
-  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:2px
-  classDef anthropic fill:#fff3cd,stroke:#856404,color:#856404,stroke-width:1px,stroke-dasharray:2 3
+  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:1px
+  classDef interactive fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px,stroke-dasharray:6 3
+  classDef anthropic fill:#d4edda,stroke:#155724,color:#155724,stroke-width:2px,stroke-dasharray:6 3
 ```
 
 ## Related skills

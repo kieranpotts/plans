@@ -20,18 +20,17 @@ merge one without that reason written into the document.
 
 ## Parameters
 
-Determine the following information from the surrounding context and
-environment, if possible. If you're uncertain about the required parameters,
-prompt the user for clarification.
+Infer the inputs from the conversation, working directory, and environment.
+Ask the user if a required input is missing or ambiguous.
 
-- **Target plan — REQUIRED.** Infer it from the checked-out branch
+- **Target plan (REQUIRED)** — Infer it from the checked-out branch
   (`latest/plan/<slug>`). If on `latest/main`, list the open plan pull requests
   and ask the user to choose.
 
-- **Reason for dropping the plan — REQUIRED.** Why the work is not going
-  ahead. Record it in the document if it is not already there.
+- **Reason for dropping the plan (REQUIRED)** — Why the work is not going ahead.
+  Record it in the document if it is not already there.
 
-- **Merge confirmation — REQUIRED.** Explicit instruction from the user that
+- **Merge confirmation (REQUIRED)** — Explicit instruction from the user that
   the pull request may be merged. Never assume it.
 
 ## Success criteria
@@ -53,9 +52,9 @@ prompt the user for clarification.
   `Abandoned` status, appended at the end of the table.
 
 - The plan document MUST NOT have been deleted or its directory renamed, and
-  no code repository MUST have been touched.
+  code repositories MUST NOT have been touched.
 
-## Instructions
+## Step-by-step instructions
 
 1.  Identify the plan and its pull request.
 
@@ -94,7 +93,8 @@ prompt the user for clarification.
 6.  Commit and push.
 
     ```sh
-    git commit -am "chore: abandon <description>"
+    git add plans/<slug>/
+    git commit -m "chore: abandon <description>"
     git push
     ```
 
@@ -135,13 +135,21 @@ prompt the user for clarification.
       }' -F id=<discussionId>
     ```
 
-10. On `latest/main`, append a row to `plans/INDEX.md`: the plan's title,
+10. Update the plan index. First check out `latest/main` and pull the merge.
+
+    ```sh
+    git checkout latest/main
+    git pull --rebase
+    ```
+
+    Then append a row to `plans/INDEX.md`: the plan's title,
     `Abandoned` status, its target repositories, and the settled date. Append
     at the end — the index is ordered by implementation, not alphabetically or
     by date.
 
     ```sh
-    git commit -am "chore: record <description> in plan index"
+    git add plans/INDEX.md
+    git commit -m "chore: record <description> in plan index"
     git push
     ```
 

@@ -30,6 +30,12 @@ unattended.
 Run it on a `latest/plan/<slug>` branch, or from `latest/main` to pick from the
 `#in-progress` pull requests.
 
+## Outcomes
+
+The plan is merged into `latest/main` with the status `DONE`, and is listed in
+the plan index. Its branch is deleted and its discussion thread is closed. If
+any task hasn't shipped, the agent names it and changes nothing.
+
 ## Recommended models
 
 A mid-tier model is sufficient for this skill. The steps are procedural, but
@@ -45,9 +51,9 @@ landing step to run first.
 ```mermaid
 flowchart LR
   %% Node labels and classes.
-  before["🤖🧑<br/>implement-plan"]:::anthropic
+  before["🤖<br/>implement-plan"]:::agentic
   deliver["🧑<br/>deliver tasks in<br/>code repositories"]:::anthropic
-  this["🤖🧑<br/>complete-plan"]:::anthropic
+  this["🤖🧑<br/>complete-plan"]:::interactive
 
   %% Main workflow sequence.
   before ==> deliver
@@ -55,8 +61,9 @@ flowchart LR
 
   %% Class definitions.
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
-  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:2px
-  classDef anthropic fill:#fff3cd,stroke:#856404,color:#856404,stroke-width:1px,stroke-dasharray:2 3
+  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:1px
+  classDef interactive fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px,stroke-dasharray:6 3
+  classDef anthropic fill:#d4edda,stroke:#155724,color:#155724,stroke-width:2px,stroke-dasharray:6 3
 ```
 
 ## Related skills

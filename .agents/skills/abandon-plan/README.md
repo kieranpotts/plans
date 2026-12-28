@@ -35,6 +35,12 @@ so it cannot be run unattended.
 Run it on a `latest/plan/<slug>` branch, or from `latest/main` to pick from the
 open plan pull requests.
 
+## Outcomes
+
+The plan is merged into `latest/main` with the status `ABANDONED` and the reason
+it was dropped, and is listed in the plan index. Its branch is deleted and its
+discussion thread is closed.
+
 ## Recommended models
 
 A mid-tier model is sufficient for this skill. The steps are procedural, but
@@ -50,9 +56,9 @@ through the lifecycle.
 ```mermaid
 flowchart LR
   %% Node labels and classes.
-  propose["🤖🧑<br/>propose-plan"]:::anthropic
-  implement["🤖🧑<br/>implement-plan"]:::anthropic
-  this["🤖🧑<br/>abandon-plan"]:::anthropic
+  propose["🤖<br/>propose-plan"]:::agentic
+  implement["🤖<br/>implement-plan"]:::agentic
+  this["🤖🧑<br/>abandon-plan"]:::interactive
 
   %% Main workflow sequence.
   propose ==> implement
@@ -61,8 +67,9 @@ flowchart LR
 
   %% Class definitions.
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
-  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:2px
-  classDef anthropic fill:#fff3cd,stroke:#856404,color:#856404,stroke-width:1px,stroke-dasharray:2 3
+  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:1px
+  classDef interactive fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px,stroke-dasharray:6 3
+  classDef anthropic fill:#d4edda,stroke:#155724,color:#155724,stroke-width:2px,stroke-dasharray:6 3
 ```
 
 ## Related skills
