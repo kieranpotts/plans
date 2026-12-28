@@ -96,6 +96,9 @@ Milestones: `DRAFT` → `ACTIVE` (a member plan is `PLANNED` or later) → `DONE
 
 - Plans and milestones MUST NOT be deleted, even if abandoned.
 
+- Agents SHOULD use `tmp/` at the repository root as their scratchpad. Create
+  the directory as needed. Git ignores its contents.
+
 ## Skills
 
 The `.agents/skills/` directory provides on-demand skills for managing the
