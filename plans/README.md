@@ -23,20 +23,20 @@ plan's permanent identity – the directories are never renamed.
 
 ## How it works
 
-1. A plan is opened as a draft pull request, on a `latest/plan/<slug>` branch.
-   The main document lives at `plans/<slug>/README.md`.
+1.  A plan is opened as a draft pull request, on a `latest/plan/<slug>` branch.
+    The main document lives at `plans/<slug>/README.md`.
 
-2. The plan moves through its lifecycle: `DRAFT` → `PLANNED` → `IN PROGRESS` →
-   `DONE`, or `PLANNED`/`IN PROGRESS` → `ABANDONED`.
+2.  The plan moves through its lifecycle: `DRAFT` → `PLANNED` → `IN PROGRESS` →
+    `DONE`, or `PLANNED`/`IN PROGRESS` → `ABANDONED`.
 
-3. The plan decomposes the work into tasks. Each task names one target
-   repository and links to its concrete issue or pull request there — that
-   linked tracker, not this document, owns the task's live status. The
-   `Dependency graph` orders the tasks across repositories.
+3.  The plan decomposes the work into tasks. Each task names one target
+    repository and links to its concrete issue or pull request there — that
+    linked tracker, not this document, owns the task's live status. The
+    `Dependency graph` orders the tasks across repositories.
 
-4. On merge — once the plan is done or abandoned — it is appended to the [plan
-   index](./INDEX.md). A plan is never deleted, even if
-   abandoned.
+4.  On merge — once the plan is done or abandoned — it is appended to the [plan
+    index](./INDEX.md). A plan is never deleted, even if
+    abandoned.
 
 See the [contributing guide](../CONTRIBUTING.md) for the full process, and the
 [agent skills](../.agents/skills/) that help automate it.

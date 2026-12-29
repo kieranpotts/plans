@@ -135,25 +135,25 @@ Ask the user if a required input is missing or ambiguous.
       }' -F id=<discussionId>
     ```
 
-10. Update the plan index. First check out `latest/main` and pull the merge.
+10.  Update the plan index. First check out `latest/main` and pull the merge.
 
-    ```sh
-    git checkout latest/main
-    git pull --rebase
-    ```
+     ```sh
+     git checkout latest/main
+     git pull --rebase
+     ```
 
-    Then append a row to `plans/INDEX.md`: the plan's title,
-    `Abandoned` status, its target repositories, and the settled date. Append
-    at the end — the index is ordered by implementation, not alphabetically or
-    by date.
+     Then append a row to `plans/INDEX.md`: the plan's title,
+     `Abandoned` status, its target repositories, and the settled date. Append
+     at the end — the index is ordered by implementation, not alphabetically or
+     by date.
 
-    ```sh
-    git add plans/INDEX.md
-    git commit -m "chore: record <description> in plan index"
-    git push
-    ```
+     ```sh
+     git add plans/INDEX.md
+     git commit -m "chore: record <description> in plan index"
+     git push
+     ```
 
-11. Output a summary of your actions.
+11.  Output a summary of your actions.
 
 ## Rules
 

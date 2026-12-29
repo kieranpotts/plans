@@ -140,25 +140,25 @@ Ask the user if a required input is missing or ambiguous.
     #<number>). Please leave all feedback here, not on the pull request."
     ```
 
-10. Cross-reference the thread. Record its URL in the document's
-    `Discussion thread` field, and append it to the pull request description:
+10.  Cross-reference the thread. Record its URL in the document's
+     `Discussion thread` field, and append it to the pull request description:
 
-    ```sh
-    gh pr edit <number> --body "$(gh pr view <number> --json body -q .body)
+     ```sh
+     gh pr edit <number> --body "$(gh pr view <number> --json body -q .body)
 
-    Discussion thread: <discussionUrl> — Please leave all review feedback
-    there, not on this pull request."
-    ```
+     Discussion thread: <discussionUrl> — Please leave all review feedback
+     there, not on this pull request."
+     ```
 
-    Then commit and push the document change.
+     Then commit and push the document change.
 
-    ```sh
-    git add plans/<slug>/
-    git commit -m "chore: link discussion thread"
-    git push
-    ```
+     ```sh
+     git add plans/<slug>/
+     git commit -m "chore: link discussion thread"
+     git push
+     ```
 
-11. Output a summary of your actions.
+11.  Output a summary of your actions.
 
 ## Rules
 

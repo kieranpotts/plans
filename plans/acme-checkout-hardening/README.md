@@ -19,7 +19,8 @@ DONE
 
 - Implements: SRS #204, #211
 - Informed by: RFC #33
-- Targets design: [Payments — Logical view](https://github.com/kieranpotts/design)
+- Targets design:
+  [Payments — Logical view](https://github.com/kieranpotts/design)
 - Related plans: —
 
 ## Summary

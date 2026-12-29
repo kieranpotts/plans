@@ -15,7 +15,8 @@ _None._
 
 ## Next
 
-We've committed to the following milestones, but resources are not yet allocated.
+We've committed to the following milestones, but resources are not yet
+allocated.
 
 _None._
 

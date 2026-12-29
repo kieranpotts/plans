@@ -1,8 +1,8 @@
 # Repository settings
 
-The **Apply GitHub Settings as Code** workflow (`apply-gh-settings-as-code.yaml`)
-runs when a push to `latest/main` changes the repository settings
-(`.github/settings.yml`). You can also run it manually.
+The **Apply GitHub Settings as Code** workflow
+(`apply-gh-settings-as-code.yaml`) runs when a push to `latest/main` changes the
+repository settings (`.github/settings.yml`). You can also run it manually.
 
 ## Setting up the admin token
 

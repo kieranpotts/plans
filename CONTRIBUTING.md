@@ -121,9 +121,10 @@ under `Now`, `Next`, or `Later`. Reorder them directly in the roadmap.
 4.  Commit and open the pull request as a draft, titled `create: <description>`,
     where `<description>` is a short prose title written in lowercase.
 
-5.  Open a [discussion thread](https://github.com/kieranpotts/plans/discussions),
-    filed under the `Plans` discussion category, and link it from the plan
-    doc's `Discussion thread` field, and from the pull request description.
+5.  Open a
+    [discussion thread](https://github.com/kieranpotts/plans/discussions), filed
+    under the `Plans` discussion category, and link it from the plan doc's
+    `Discussion thread` field, and from the pull request description.
 
 6.  Keep the pull request in draft while you refine the breakdown. When it is
     complete and agreed, set `Status` to `PLANNED`, mark the PR ready for
@@ -183,8 +184,8 @@ under `Now`, `Next`, or `Later`. Reorder them directly in the roadmap.
   MUST be removed from `roadmap/INDEX.md` in the same change that marks it
   `DONE` or `ABANDONED`.
 
-- `roadmap/INDEX.md` MUST NOT carry fixed dates. Sequencing is expressed only via
-  the `Now` / `Next` / `Later` buckets and order within a bucket.
+- `roadmap/INDEX.md` MUST NOT carry fixed dates. Sequencing is expressed only
+  via the `Now` / `Next` / `Later` buckets and order within a bucket.
 
 - A milestone document MUST NOT be deleted, including abandoned ones.
 
