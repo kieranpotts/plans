@@ -73,6 +73,11 @@ Milestones: `DRAFT` → `ACTIVE` (a member plan is `PLANNED` or later) → `DONE
 4.  When `DONE` or `ABANDONED`, move it from the roadmap to
     `milestones/INDEX.md` in the same change.
 
+## Tools
+
+- **`make format`** — Format the Markdown files, in place. To format only some
+  files, run `./run/format <file>...` directly.
+
 ## Rules
 
 - Write in American English. `latest/main` is the default branch.
