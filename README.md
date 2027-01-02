@@ -42,7 +42,7 @@ Plans become permanent records once completed or abandoned.
 
 ## Ecosystem
 
-Use these seven repositories to answer different questions about the same
+Use these eight repositories to answer different questions about the same
 system.
 
 - [**💡 Product Ideas**](https://github.com/kieranpotts/ideas) — What should we
@@ -56,6 +56,9 @@ system.
 
 - [**🗺️ Delivery Plans**](https://github.com/kieranpotts/plans) (this
   repository) — Which tasks depend on each other, and what will ship next?
+
+- [**🔬 Research Reports**](https://github.com/kieranpotts/research) —
+  What does the outside evidence say, and how sure are we?
 
 - [**💬 Requests for Comments (RFCs)**](https://github.com/kieranpotts/rfc) —
   Which technical options did the team consider, and why did it choose one?
